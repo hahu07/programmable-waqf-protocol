@@ -1,0 +1,473 @@
+// Version: 1.0.0
+type ActionType__889292295 =
+  {
+    #AdminApproved;
+    #Appealed;
+    #Approved;
+    #Created;
+    #DisputeEscalated;
+    #DisputeRaised;
+    #DisputeResolved;
+    #Escalated;
+    #MediationAttempted;
+    #PaymentApproved;
+    #PaymentRejected;
+    #Rejected;
+    #ReopenedForReview;
+    #ShariahApproved;
+    #Submitted;
+    #Updated
+  };
+type AggregateForecast__957311923 =
+  {
+    aggressiveAnnualPct : Float;
+    conservativeAnnualPct : Float;
+    dataPoints : [ForecastDataPoint__351339242];
+    generatedAt : Timestamp__301639476;
+    horizonYears : Nat;
+    moderateAnnualPct : Float;
+    totalActiveWaqfs : Nat
+  };
+type AppealDecisionRecord__754346088 =
+  {
+    deciderPrincipal : Principal;
+    deciderRole : Role__300349085;
+    decision : AppealDecision__451973399;
+    notes : Text;
+    timestamp : Timestamp__301639476
+  };
+type AppealDecision__451973399 = {#Accept; #Escalate; #Reject};
+type AppealGrounds__50938437 =
+  {#CalculationError; #DelayedPayment; #EligibilityDispute; #Other};
+type AppealStatus__212553573 =
+  {#AdminReview; #Resolved; #ShariahReview; #Submitted};
+type Appeal__123986956 =
+  {
+    adminDecision : ?AppealDecisionRecord__754346088;
+    beneficiaryId : Principal;
+    caseDescription : Text;
+    claimId : EntityId__892221652;
+    decisionDate : ?Timestamp__301639476;
+    decisionNotes : ?Text;
+    grounds : AppealGrounds__50938437;
+    id : EntityId__892221652;
+    shariahDecision : ?AppealDecisionRecord__754346088;
+    status : AppealStatus__212553573;
+    submissionDate : Timestamp__301639476;
+    supportingNotes : ?Text
+  };
+type AuditEntry__60967837 =
+  {
+    action : ActionType__889292295;
+    actorPrincipal : Principal;
+    actorRole : Role__300349085;
+    entityId : EntityId__892221652;
+    entityName : Text;
+    entityType : EntityType__486211478;
+    id : EntityId__892221652;
+    notes : Text;
+    timestamp : Timestamp__301639476
+  };
+type BeneficiaryCategory__410805092 =
+  {allocationPercent : Nat; categoryName : Text; description : ?Text};
+type BeneficiaryEntry__946271778 =
+  {
+    #Category : BeneficiaryCategory__410805092;
+    #Named : NamedBeneficiary__31838906
+  };
+type Beneficiary__368438163 =
+  {allocationPct : Nat; name : Text; relationship : Text};
+type CauseAllocation__306545407 =
+  {causeId : EntityId__892221652; percentage : Nat};
+type CauseCategory__619656283 =
+  {#Education; #Healthcare; #Other; #SMEFinancing};
+type CauseStatus__521682467 = {#Approved; #Draft; #Rejected; #UnderReview};
+type Cause__160641239 =
+  {
+    category : CauseCategory__619656283;
+    createdAt : Timestamp__301639476;
+    createdBy : Principal;
+    currency : Currency__884395579;
+    description : Text;
+    fundingTarget : ?Nat;
+    id : EntityId__892221652;
+    impactMetricsLabel : Text;
+    name : Text;
+    reviewNotes : Text;
+    reviewedBy : ?Principal;
+    riskProfile : RiskProfile__160125238;
+    status : CauseStatus__521682467;
+    updatedAt : Timestamp__301639476
+  };
+type ClaimStatus__986889051 =
+  {
+    #AdminApproved;
+    #Approved;
+    #Rejected;
+    #ShariahReview;
+    #Submitted;
+    #UnderReview
+  };
+type Claim__568389536 =
+  {
+    adminSignature : ?Signature__465033156;
+    amount : Nat;
+    beneficiaryId : Principal;
+    currency : Currency__884395579;
+    disbursementId : ?EntityId__892221652;
+    id : EntityId__892221652;
+    rejectionNotes : ?Text;
+    shariahSignature : ?Signature__465033156;
+    status : ClaimStatus__986889051;
+    submissionDate : Timestamp__301639476;
+    waqfId : EntityId__892221652
+  };
+type Contribution__578882276 =
+  {
+    amount : Nat;
+    currency : Currency__884395579;
+    id : EntityId__892221652;
+    instrumentType : InstrumentType__145387992;
+    notes : Text;
+    paymentMethod : PaymentMethod__60820915;
+    paymentStatus : PaymentStatus__658788222;
+    proofOfPaymentUrl : ?Text;
+    stripePaymentIntentId : ?Text;
+    timestamp : Timestamp__301639476;
+    transactionId : Text;
+    waqfId : EntityId__892221652
+  };
+type Currency__884395579 = {#EUR; #GBP; #NGN; #USD};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DisbursementStatus__342400456 = {#Completed; #Pending};
+type Disbursement__660872528 =
+  {
+    amount : Nat;
+    beneficiaryPrincipal : Principal;
+    currency : Currency__884395579;
+    disbursedAt : Timestamp__301639476;
+    id : EntityId__892221652;
+    notes : ?Text;
+    status : DisbursementStatus__342400456;
+    waqfId : EntityId__892221652
+  };
+type DisputeStatus__571590168 =
+  {#Closed; #Escalated; #Mediation; #Open; #Resolved; #UnderReview};
+type Dispute__780846358 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    evidence : Text;
+    id : EntityId__892221652;
+    mediationNotes : ?Text;
+    raisedBy : Principal;
+    rulingBy : ?Principal;
+    rulingNotes : ?Text;
+    status : DisputeStatus__571590168;
+    title : Text;
+    updatedAt : Timestamp__301639476;
+    waqfId : EntityId__892221652
+  };
+type EntityId__892221652 = Nat;
+type EntityType__486211478 =
+  {
+    #Appeal;
+    #Cause;
+    #Claim;
+    #Contribution;
+    #Disbursement;
+    #Dispute;
+    #Rebalance;
+    #Succession;
+    #Waqf
+  };
+type ForecastDataPoint__351339242 =
+  {
+    aggressiveYield : Nat;
+    conservativeYield : Nat;
+    corpusValue : Nat;
+    moderateYield : Nat;
+    year : Nat
+  };
+type GlobalRebalanceConfig__786600582 =
+  {
+    thresholds : [InstrumentThreshold__492050580];
+    updatedAt : Timestamp__301639476;
+    updatedBy : Principal
+  };
+type HeirRole__426269707 = {#Backup; #Primary};
+type HeirSlot__699791739 =
+  {
+    contact : Text;
+    name : Text;
+    relationship : Text;
+    status : HeirStatus__751350592
+  };
+type HeirStatus__751350592 = {#Active; #Deceased};
+type InstrumentThreshold__492050580 =
+  {instrumentType : InstrumentType__145387992; maxPct : Nat; minPct : Nat};
+type InstrumentType__145387992 =
+  {#CommodityMurabaha; #Ijara; #Murabaha; #Musharakah; #Sukuk};
+type InstrumentYieldAssumption__674821205 =
+  {
+    aggressiveYieldPct : Float;
+    conservativeYieldPct : Float;
+    instrumentType : InstrumentType__145387992;
+    moderateYieldPct : Float
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InvestmentEntry__110470042 =
+  {
+    amountInvested : Nat;
+    currency : Currency__884395579;
+    currentValue : Nat;
+    dateInvested : Timestamp__301639476;
+    instrumentType : InstrumentType__145387992;
+    yieldAccrued : Nat
+  };
+type InvestmentEntry__77096610 =
+  {
+    amountInvested : Nat;
+    currency : Currency__884395579;
+    currentValue : Nat;
+    dateInvested : Timestamp__301639476;
+    instrumentType : InstrumentType__145387992;
+    yieldAccrued : Nat
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type NamedBeneficiary__31838906 =
+  {allocationPct : Nat; name : Text; relationship : Text};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PaymentMethod__60820915 =
+  {#BankTransferInternational; #BankTransferLocal; #Card};
+type PaymentStatus__658788222 = {#Completed; #Failed; #Pending};
+type RebalanceRecord__964073948 =
+  {
+    adminNotes : ?Text;
+    id : EntityId__892221652;
+    instruments : [InvestmentEntry__110470042];
+    proposedAt : Timestamp__301639476;
+    proposedBy : Principal;
+    status : RebalanceStatus__833868647;
+    triggerSource : TriggerSource__943321678;
+    waqfId : EntityId__892221652
+  };
+type RebalanceStatus__833868647 = {#Approved; #Executed; #Proposed};
+type RebalanceTriggerRecord__156380735 =
+  {
+    detectedAt : Timestamp__301639476;
+    driftedInstruments : [InstrumentType__145387992];
+    id : EntityId__892221652;
+    proposalId : ?EntityId__892221652;
+    triggerSource : TriggerSource__943321678;
+    waqfId : EntityId__892221652
+  };
+type RiskProfile__160125238 = {#Aggressive; #Conservative; #Moderate};
+type Role__300349085 = {#Admin; #Beneficiary; #Donor; #ShariahBoard};
+type Signature__465033156 =
+  {
+    notes : Text;
+    signerPrincipal : Principal;
+    signerRole : Role__300349085;
+    timestamp : Timestamp__301639476
+  };
+type SuccessionEventType__553687928 =
+  {
+    #BackupPromotedToPrimary;
+    #HeirDeceasedConfirmed;
+    #HeirDesignated;
+    #NewBackupDesignated
+  };
+type SuccessionEvent__809148525 =
+  {
+    adminPrincipal : Principal;
+    eventType : SuccessionEventType__553687928;
+    heirName : Text;
+    heirRole : HeirRole__426269707;
+    notes : ?Text;
+    timestamp : Timestamp__301639476;
+    waqfId : EntityId__892221652
+  };
+type SuccessionRules__886789058 =
+  {
+    backupHeir : ?HeirSlot__699791739;
+    lastUpdated : Timestamp__301639476;
+    lastUpdatedBy : Principal;
+    primaryHeir : ?HeirSlot__699791739;
+    waqfId : EntityId__892221652
+  };
+type Timestamp__301639476 = Int;
+type TriggerSource__943321678 = {#Automated; #Manual};
+type UserProfile__129828592 =
+  {
+    name : Text;
+    principal : Principal;
+    registeredAt : Timestamp__301639476;
+    role : Role__300349085
+  };
+type WaqfStatus__476464667 = {#Active; #Closed; #Draft; #PendingApproval};
+type WaqfType__503731848 = {#Business; #Family; #Joint; #Personal};
+type WaqfYieldForecast__368556897 =
+  {
+    aggressiveAnnualPct : Float;
+    conservativeAnnualPct : Float;
+    dataPoints : [ForecastDataPoint__351339242];
+    generatedAt : Timestamp__301639476;
+    horizonYears : Nat;
+    moderateAnnualPct : Float;
+    waqfId : EntityId__892221652;
+    waqfName : Text
+  };
+type Waqf__582131716 =
+  {
+    beneficiaries : [Beneficiary__368438163];
+    beneficiaryEntries : [BeneficiaryEntry__946271778];
+    causeAllocations : [CauseAllocation__306545407];
+    coFounders : [Text];
+    corpusAmount : Nat;
+    createdAt : Timestamp__301639476;
+    currency : Currency__884395579;
+    description : Text;
+    donorPrincipal : Principal;
+    id : EntityId__892221652;
+    instrumentType : InstrumentType__145387992;
+    isPerpetual : Bool;
+    lastContributedAt : ?Timestamp__301639476;
+    name : Text;
+    portfolio : [InvestmentEntry__77096610];
+    status : WaqfStatus__476464667;
+    successionNotes : ?Text;
+    updatedAt : Timestamp__301639476;
+    waqfType : WaqfType__503731848
+  };
+type WhatIfScenario__1047556300 =
+  {
+    createdAt : Timestamp__301639476;
+    customAssumptions : [InstrumentYieldAssumption__674821205];
+    forecast : WaqfYieldForecast__368556897;
+    id : Text;
+    name : Text;
+    waqfId : Text
+  };
+type YieldAssumptionConfig__1037233206 =
+  {
+    assumptions : [InstrumentYieldAssumption__674821205];
+    updatedAt : Timestamp__301639476;
+    updatedBy : Principal
+  };
+actor {
+  stable appeals :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Appeal__123986956]];
+      var elementIndex : Nat__490723111
+    };
+  stable auditEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditEntry__60967837]];
+      var elementIndex : Nat__490723111
+    };
+  stable causes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Cause__160641239]];
+      var elementIndex : Nat__490723111
+    };
+  stable claims :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Claim__568389536]];
+      var elementIndex : Nat__490723111
+    };
+  stable contributions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Contribution__578882276]];
+      var elementIndex : Nat__490723111
+    };
+  stable var demoDataSeeded : Bool;
+  stable var demoInstrumentsSeedVersion : Nat;
+  stable disbursements :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Disbursement__660872528]];
+      var elementIndex : Nat__490723111
+    };
+  stable disputes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Dispute__780846358]];
+      var elementIndex : Nat__490723111
+    };
+  stable globalConfig : {var config : ?GlobalRebalanceConfig__786600582};
+  stable nextAppealId : {var value : Nat};
+  stable nextAuditId : {var value : Nat};
+  stable nextCauseId : {var value : Nat};
+  stable nextClaimId : {var value : Nat};
+  stable nextContribId : {var value : Nat};
+  stable nextDisbursementId : {var value : Nat};
+  stable nextDisputeId : {var value : Nat};
+  stable nextRebalanceId : {var value : Nat};
+  stable nextTriggerId : {var value : Nat};
+  stable nextWaqfId : {var value : Nat};
+  stable rebalances :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?RebalanceRecord__964073948]];
+      var elementIndex : Nat__490723111
+    };
+  stable successionEventsStore :
+    {
+      var root :
+        Node__46230540<EntityId__892221652,
+                        List__415060402<SuccessionEvent__809148525>>;
+      var size : Nat__490723111
+    };
+  stable successionRulesStore :
+    {
+      var root :
+        Node__46230540<EntityId__892221652, SuccessionRules__886789058>;
+      var size : Nat__490723111
+    };
+  stable var timerRegistered : Bool;
+  stable triggerRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?RebalanceTriggerRecord__156380735]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserProfile__129828592]];
+      var elementIndex : Nat__490723111
+    };
+  stable waqfs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Waqf__582131716]];
+      var elementIndex : Nat__490723111
+    };
+  stable yieldAggStore : {var aggregate : ?AggregateForecast__957311923};
+  stable yieldConfigStore : {var config : ?YieldAssumptionConfig__1037233206};
+  stable yieldForecastStore :
+    {var forecasts : [WaqfYieldForecast__368556897]};
+  stable yieldWhatIfStore :
+    {
+      var root : Node__46230540<Text, WhatIfScenario__1047556300>;
+      var size : Nat__490723111
+    }
+};

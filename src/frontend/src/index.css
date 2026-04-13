@@ -1,0 +1,391 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Amiri — Arabic-inspired display serif; Inter for body */
+    --font-display: "Amiri", serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.75rem;
+
+    /* Light mode — green (#16a34a ≈ oklch(0.52 0.14 145)) + gold (#f59e0b ≈ oklch(0.76 0.18 85)) */
+    --background: 0.99 0 0;
+    --foreground: 0.13 0.02 145;
+    --card: 0.98 0 0;
+    --card-foreground: 0.13 0.02 145;
+    --popover: 0.98 0 0;
+    --popover-foreground: 0.13 0.02 145;
+
+    /* Primary: forest green #16a34a */
+    --primary: 0.52 0.14 145;
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary: slightly lighter green */
+    --secondary: 0.62 0.12 145;
+    --secondary-foreground: 0.99 0 0;
+
+    --muted: 0.94 0.01 145;
+    --muted-foreground: 0.52 0.03 145;
+
+    /* Accent: gold #f59e0b */
+    --accent: 0.76 0.18 85;
+    --accent-foreground: 0.13 0.02 145;
+
+    --destructive: 0.52 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.01 145;
+    --input: 0.92 0.01 145;
+    --ring: 0.52 0.14 145;
+
+    --chart-1: 0.52 0.14 145;
+    --chart-2: 0.76 0.18 85;
+    --chart-3: 0.62 0.16 185;
+    --chart-4: 0.65 0.12 240;
+    --chart-5: 0.58 0.1 200;
+
+    /* Sidebar — deep green #1e293b-ish with green tint */
+    --sidebar: 0.18 0.04 145;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.76 0.18 85;
+    --sidebar-primary-foreground: 0.13 0.02 145;
+    --sidebar-accent: 0.24 0.04 145;
+    --sidebar-accent-foreground: 0.8 0 0;
+    --sidebar-border: 0.28 0.04 145;
+    --sidebar-ring: 0.76 0.18 85;
+  }
+
+  .dark {
+    --background: 0.1 0.02 145;
+    --foreground: 0.95 0 0;
+    --card: 0.14 0.03 145;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.16 0.03 145;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.65 0.14 145;
+    --primary-foreground: 0.1 0 0;
+
+    --secondary: 0.76 0.18 85;
+    --secondary-foreground: 0.1 0 0;
+
+    --muted: 0.18 0.03 145;
+    --muted-foreground: 0.6 0.02 145;
+
+    --accent: 0.76 0.18 85;
+    --accent-foreground: 0.1 0 0;
+
+    --destructive: 0.6 0.2 25;
+    --destructive-foreground: 0.1 0 0;
+
+    --border: 0.24 0.04 145;
+    --input: 0.2 0.03 145;
+    --ring: 0.76 0.18 85;
+
+    --chart-1: 0.65 0.14 145;
+    --chart-2: 0.76 0.18 85;
+    --chart-3: 0.6 0.14 185;
+    --chart-4: 0.6 0.12 240;
+    --chart-5: 0.55 0.1 200;
+
+    --sidebar: 0.1 0.02 145;
+    --sidebar-foreground: 0.9 0 0;
+    --sidebar-primary: 0.76 0.18 85;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.15 0.03 145;
+    --sidebar-accent-foreground: 0.8 0 0;
+    --sidebar-border: 0.2 0.04 145;
+    --sidebar-ring: 0.76 0.18 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .geometric-border {
+    @apply border-2 border-primary/20 rounded-lg shadow-sm;
+  }
+
+  /* Status badges */
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-sm font-medium;
+  }
+
+  .status-approved {
+    @apply bg-primary/10 text-primary border border-primary/30;
+  }
+
+  .status-under-review {
+    @apply bg-accent/15 text-accent border border-accent/30;
+  }
+
+  .status-draft {
+    @apply bg-muted text-muted-foreground border border-border;
+  }
+
+  .status-rejected {
+    @apply bg-destructive/10 text-destructive border border-destructive/30;
+  }
+
+  .status-pending {
+    @apply bg-accent/15 text-accent border border-accent/30;
+  }
+
+  .status-active {
+    @apply bg-primary/10 text-primary border border-primary/30;
+  }
+
+  .status-closed {
+    @apply bg-muted/60 text-muted-foreground border border-border;
+  }
+
+  .card-elevated {
+    @apply bg-card shadow-md hover:shadow-lg transition-smooth border border-border;
+  }
+
+  /* Amiri for headings — Arabic-inspired editorial feel */
+  .text-heading {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  /* Islamic Geometric: 8-point star via SVG data URI */
+  .geometric-accent-star {
+    position: relative;
+  }
+
+  .geometric-accent-star::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 40px;
+    height: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 L23.5 12 L34 12 L26 18.5 L29 29 L20 23 L11 29 L14 18.5 L6 12 L16.5 12 Z' fill='rgba(22,163,74,0.12)'/%3E%3Cpath d='M20 5 L22.5 13.5 L31.5 13.5 L24.5 18.5 L27 27 L20 22.5 L13 27 L15.5 18.5 L8.5 13.5 L17.5 13.5 Z' fill='rgba(245,158,11,0.10)'/%3E%3C/svg%3E");
+    background-size: 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  /* Arabesque accent border */
+  .arabesque-border {
+    position: relative;
+    border-left: 3px solid oklch(0.52 0.14 145 / 0.35);
+    padding-left: 1rem;
+  }
+
+  .arabesque-border::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background-image: repeating-linear-gradient(
+      135deg,
+      oklch(0.52 0.14 145 / 0.25),
+      oklch(0.52 0.14 145 / 0.25) 3px,
+      transparent 3px,
+      transparent 7px
+    );
+  }
+
+  /* Responsive grid: 1-col → 2-col → 3-col */
+  .grid-responsive {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .grid-responsive {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid-responsive {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Two-column layout for Beneficiary/Yield tracking */
+  .grid-two-column {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .grid-two-column {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Waqf type selector grid for Family/Joint flows */
+  .grid-type-selector {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    margin: 2rem 0;
+  }
+
+  @media (min-width: 640px) {
+    .grid-type-selector {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Investment portfolio grid (3-col for portfolio cards) */
+  .grid-portfolio {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 1024px) {
+    .grid-portfolio {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Disbursement history table styling */
+  .table-disbursements {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table-disbursements thead {
+    background-color: oklch(var(--muted));
+    border-bottom: 2px solid oklch(var(--border));
+  }
+
+  .table-disbursements th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-family: var(--font-body);
+    color: oklch(var(--muted-foreground));
+  }
+
+  .table-disbursements td {
+    padding: 1rem;
+    border-bottom: 1px solid oklch(var(--border));
+    vertical-align: middle;
+  }
+
+  .table-disbursements tbody tr:hover {
+    background-color: oklch(var(--muted) / 0.5);
+  }
+
+  /* Yield summary card */
+  .yield-summary {
+    @apply p-4 rounded-lg border border-primary/20 bg-primary/5;
+  }
+
+  /* Investment type badge */
+  .investment-badge {
+    @apply inline-block px-3 py-1 rounded-sm text-xs font-semibold bg-accent/10 text-accent border border-accent/20;
+  }
+
+  /* Portfolio rebalance action */
+  .rebalance-action {
+    @apply mt-4 py-2 px-4 rounded-md bg-primary text-primary-foreground font-medium hover:opacity-90 transition-smooth cursor-pointer;
+  }
+
+  /* Advanced forecast analysis tabs */
+  .forecast-tab-nav {
+    @apply flex gap-6 border-b border-border pb-0 overflow-x-auto;
+  }
+
+  .forecast-tab-button {
+    @apply px-4 py-3 font-display font-bold text-sm text-muted-foreground border-b-2 border-transparent hover:text-foreground transition-smooth cursor-pointer relative;
+  }
+
+  .forecast-tab-button[aria-selected="true"] {
+    @apply text-foreground border-accent;
+  }
+
+  .forecast-tab-panel {
+    @apply mt-6 animate-fade-in;
+  }
+
+  /* Sensitivity analysis heatmap cell */
+  .sensitivity-cell {
+    @apply rounded-sm flex items-center justify-center text-xs font-bold text-white transition-smooth hover:shadow-md hover:scale-105;
+  }
+
+  /* Corpus preservation confidence gauge */
+  .corpus-gauge {
+    @apply w-full h-8 bg-muted rounded-md overflow-hidden border border-border;
+  }
+
+  .corpus-gauge-fill {
+    @apply h-full transition-all duration-500 rounded-md flex items-center justify-center;
+  }
+
+  /* Breakeven gap indicator */
+  .breakeven-gap {
+    @apply p-4 rounded-lg font-mono font-bold text-center border-2;
+  }
+
+  .breakeven-gap.surplus {
+    @apply bg-primary/10 text-primary border-primary/30;
+  }
+
+  .breakeven-gap.gap {
+    @apply bg-destructive/10 text-destructive border-destructive/30;
+  }
+
+  /* Islamic geometric divider with central diamond ornament */
+  .geometric-divider {
+    position: relative;
+    margin: 2rem 0;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      oklch(0.52 0.14 145 / 0.25),
+      oklch(0.76 0.18 85 / 0.4),
+      oklch(0.52 0.14 145 / 0.25),
+      transparent
+    );
+  }
+
+  .geometric-divider::after {
+    content: "◆";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    color: oklch(0.76 0.18 85 / 0.7);
+    background: oklch(var(--background));
+    padding: 0 4px;
+    line-height: 1;
+  }
+}

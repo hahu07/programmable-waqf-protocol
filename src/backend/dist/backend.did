@@ -1,0 +1,735 @@
+type YieldScenario = 
+ variant {
+   Aggressive;
+   Conservative;
+   Moderate;
+ };
+type YieldAssumptionConfig = 
+ record {
+   assumptions: vec InstrumentYieldAssumption;
+   updatedAt: Timestamp;
+   updatedBy: principal;
+ };
+type WhatIfScenario = 
+ record {
+   createdAt: Timestamp;
+   customAssumptions: vec InstrumentYieldAssumption;
+   forecast: WaqfYieldForecast;
+   id: text;
+   name: text;
+   waqfId: text;
+ };
+type WaqfYieldForecast = 
+ record {
+   aggressiveAnnualPct: float64;
+   conservativeAnnualPct: float64;
+   dataPoints: vec ForecastDataPoint;
+   generatedAt: Timestamp;
+   horizonYears: nat;
+   moderateAnnualPct: float64;
+   waqfId: EntityId;
+   waqfName: text;
+ };
+type WaqfType = 
+ variant {
+   Business;
+   Family;
+   Joint;
+   Personal;
+ };
+type WaqfStatus = 
+ variant {
+   Active;
+   Closed;
+   Draft;
+   PendingApproval;
+ };
+type Waqf = 
+ record {
+   beneficiaries: vec Beneficiary;
+   beneficiaryEntries: vec BeneficiaryEntry;
+   causeAllocations: vec CauseAllocation;
+   coFounders: vec text;
+   corpusAmount: nat;
+   createdAt: Timestamp;
+   currency: Currency;
+   description: text;
+   donorPrincipal: principal;
+   id: EntityId;
+   instrumentType: InstrumentType;
+   isPerpetual: bool;
+   lastContributedAt: opt Timestamp;
+   name: text;
+   portfolio: vec InvestmentEntry;
+   status: WaqfStatus;
+   successionNotes: opt text;
+   updatedAt: Timestamp;
+   waqfType: WaqfType;
+ };
+type UserProfile = 
+ record {
+   name: text;
+   "principal": principal;
+   registeredAt: Timestamp;
+   role: Role;
+ };
+type TriggerSource = 
+ variant {
+   Automated;
+   Manual;
+ };
+type Timestamp = int;
+type SuccessionRules = 
+ record {
+   backupHeir: opt HeirSlot;
+   lastUpdated: Timestamp;
+   lastUpdatedBy: principal;
+   primaryHeir: opt HeirSlot;
+   waqfId: EntityId;
+ };
+type SuccessionEventType = 
+ variant {
+   BackupPromotedToPrimary;
+   HeirDeceasedConfirmed;
+   HeirDesignated;
+   NewBackupDesignated;
+ };
+type SuccessionEvent = 
+ record {
+   adminPrincipal: principal;
+   eventType: SuccessionEventType;
+   heirName: text;
+   heirRole: HeirRole;
+   notes: opt text;
+   timestamp: Timestamp;
+   waqfId: EntityId;
+ };
+type Signature = 
+ record {
+   notes: text;
+   signerPrincipal: principal;
+   signerRole: Role;
+   timestamp: Timestamp;
+ };
+type SensitivityResult = 
+ record {
+   corpusImpact10yr: float64;
+   corpusImpactPct: float64;
+   instrument: InstrumentType;
+   yieldDelta: float64;
+ };
+type Role = 
+ variant {
+   Admin;
+   Beneficiary;
+   Donor;
+   ShariahBoard;
+ };
+type RiskProfile = 
+ variant {
+   Aggressive;
+   Conservative;
+   Moderate;
+ };
+type ReviewDisputeRequest = 
+ record {
+   decision: DisputeDecision;
+   disputeId: EntityId;
+   notes: text;
+ };
+type ReviewClaimRequest = 
+ record {
+   claimId: EntityId;
+   decision: ClaimDecision;
+   notes: text;
+ };
+type ReviewAppealRequest = 
+ record {
+   appealId: EntityId;
+   decision: AppealDecision;
+   notes: text;
+ };
+type RegisterRequest = 
+ record {
+   name: text;
+   role: Role;
+ };
+type RebalanceTriggerRecord = 
+ record {
+   detectedAt: Timestamp;
+   driftedInstruments: vec InstrumentType;
+   id: EntityId;
+   proposalId: opt EntityId;
+   triggerSource: TriggerSource;
+   waqfId: EntityId;
+ };
+type RebalanceStatus = 
+ variant {
+   Approved;
+   Executed;
+   Proposed;
+ };
+type RebalanceRecord = 
+ record {
+   adminNotes: opt text;
+   id: EntityId;
+   instruments: vec InvestmentEntry;
+   proposedAt: Timestamp;
+   proposedBy: principal;
+   status: RebalanceStatus;
+   triggerSource: TriggerSource;
+   waqfId: EntityId;
+ };
+type PaymentStatus = 
+ variant {
+   Completed;
+   Failed;
+   Pending;
+ };
+type PaymentMethod = 
+ variant {
+   BankTransferInternational;
+   BankTransferLocal;
+   Card;
+ };
+type NamedBeneficiary = 
+ record {
+   allocationPct: nat;
+   name: text;
+   relationship: text;
+ };
+type InvestmentEntry = 
+ record {
+   amountInvested: nat;
+   currency: Currency;
+   currentValue: nat;
+   dateInvested: Timestamp;
+   instrumentType: InstrumentType;
+   yieldAccrued: nat;
+ };
+type InstrumentYieldAssumption = 
+ record {
+   aggressiveYieldPct: float64;
+   conservativeYieldPct: float64;
+   instrumentType: InstrumentType;
+   moderateYieldPct: float64;
+ };
+type InstrumentType = 
+ variant {
+   CommodityMurabaha;
+   Ijara;
+   Murabaha;
+   Musharakah;
+   Sukuk;
+ };
+type InstrumentThreshold = 
+ record {
+   instrumentType: InstrumentType;
+   maxPct: nat;
+   minPct: nat;
+ };
+type InstrumentBreakdown = 
+ record {
+   annualContributions: vec float64;
+   cumulativeYield: float64;
+   instrument: InstrumentType;
+   pctOfTotalYield: float64;
+ };
+type HistoricalDataPoint = 
+ record {
+   actualYield: float64;
+   forecastedYield: float64;
+   variancePct: float64;
+   year: nat;
+ };
+type HeirStatus = 
+ variant {
+   Active;
+   Deceased;
+ };
+type HeirSlot = 
+ record {
+   contact: text;
+   name: text;
+   relationship: text;
+   status: HeirStatus;
+ };
+type HeirRole = 
+ variant {
+   Backup;
+   Primary;
+ };
+type GlobalRebalanceConfig = 
+ record {
+   thresholds: vec InstrumentThreshold;
+   updatedAt: Timestamp;
+   updatedBy: principal;
+ };
+type ForecastDataPoint = 
+ record {
+   aggressiveYield: nat;
+   conservativeYield: nat;
+   corpusValue: nat;
+   moderateYield: nat;
+   year: nat;
+ };
+type EntityType = 
+ variant {
+   Appeal;
+   Cause;
+   Claim;
+   Contribution;
+   Disbursement;
+   Dispute;
+   Rebalance;
+   Succession;
+   Waqf;
+ };
+type EntityId = nat;
+type DriftCheckResult = 
+ record {
+   driftedInstruments: vec InstrumentType;
+   hasDrift: bool;
+   proposalId: opt EntityId;
+   waqfId: EntityId;
+ };
+type DisputeStatus = 
+ variant {
+   Closed;
+   Escalated;
+   Mediation;
+   Open;
+   Resolved;
+   UnderReview;
+ };
+type DisputeDecision = 
+ variant {
+   Acknowledge;
+   Close;
+   Escalate;
+   Mediate;
+   Resolve;
+ };
+type Dispute = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   evidence: text;
+   id: EntityId;
+   mediationNotes: opt text;
+   raisedBy: principal;
+   rulingBy: opt principal;
+   rulingNotes: opt text;
+   status: DisputeStatus;
+   title: text;
+   updatedAt: Timestamp;
+   waqfId: EntityId;
+ };
+type DisbursementStatus = 
+ variant {
+   Completed;
+   Pending;
+ };
+type Disbursement = 
+ record {
+   amount: nat;
+   beneficiaryPrincipal: principal;
+   currency: Currency;
+   disbursedAt: Timestamp;
+   id: EntityId;
+   notes: opt text;
+   status: DisbursementStatus;
+   waqfId: EntityId;
+ };
+type Currency = 
+ variant {
+   EUR;
+   GBP;
+   NGN;
+   USD;
+ };
+type CreateWaqfRequest = 
+ record {
+   beneficiaryEntries: vec BeneficiaryEntry;
+   causeAllocations: vec CauseAllocation;
+   coFounders: vec text;
+   corpusAmount: nat;
+   currency: Currency;
+   description: text;
+   instrumentType: InstrumentType;
+   name: text;
+   successionNotes: opt text;
+   waqfType: WaqfType;
+ };
+type CreateRebalanceRequest = 
+ record {
+   instruments: vec InvestmentEntry;
+   notes: opt text;
+   waqfId: EntityId;
+ };
+type CreateDisputeRequest = 
+ record {
+   description: text;
+   evidence: text;
+   title: text;
+   waqfId: EntityId;
+ };
+type CreateDisbursementRequest = 
+ record {
+   amount: nat;
+   beneficiaryPrincipal: principal;
+   currency: Currency;
+   notes: opt text;
+   waqfId: EntityId;
+ };
+type CreateCauseRequest = 
+ record {
+   category: CauseCategory;
+   currency: Currency;
+   description: text;
+   fundingTarget: opt nat;
+   impactMetricsLabel: text;
+   name: text;
+   riskProfile: RiskProfile;
+ };
+type CreateAppealRequest = 
+ record {
+   caseDescription: text;
+   claimId: EntityId;
+   grounds: AppealGrounds;
+   supportingNotes: opt text;
+ };
+type CorpusPreservationMetric = 
+ record {
+   erosionRiskPct: float64;
+   initialCorpus: float64;
+   maxCorpus: float64;
+   minCorpus: float64;
+   preservationProbabilityPct: float64;
+   scenario: YieldScenario;
+ };
+type ContributionWithDonor = 
+ record {
+   amount: nat;
+   currency: Currency;
+   donorName: text;
+   donorPrincipal: principal;
+   id: EntityId;
+   instrumentType: InstrumentType;
+   notes: text;
+   paymentMethod: PaymentMethod;
+   paymentStatus: PaymentStatus;
+   proofOfPaymentUrl: opt text;
+   stripePaymentIntentId: opt text;
+   timestamp: Timestamp;
+   transactionId: text;
+   waqfId: EntityId;
+ };
+type Contribution = 
+ record {
+   amount: nat;
+   currency: Currency;
+   id: EntityId;
+   instrumentType: InstrumentType;
+   notes: text;
+   paymentMethod: PaymentMethod;
+   paymentStatus: PaymentStatus;
+   proofOfPaymentUrl: opt text;
+   stripePaymentIntentId: opt text;
+   timestamp: Timestamp;
+   transactionId: text;
+   waqfId: EntityId;
+ };
+type ClaimStatus = 
+ variant {
+   AdminApproved;
+   Approved;
+   Rejected;
+   ShariahReview;
+   Submitted;
+   UnderReview;
+ };
+type ClaimDecision = 
+ variant {
+   Approve;
+   Reject;
+ };
+type Claim = 
+ record {
+   adminSignature: opt Signature;
+   amount: nat;
+   beneficiaryId: principal;
+   currency: Currency;
+   disbursementId: opt EntityId;
+   id: EntityId;
+   rejectionNotes: opt text;
+   shariahSignature: opt Signature;
+   status: ClaimStatus;
+   submissionDate: Timestamp;
+   waqfId: EntityId;
+ };
+type CauseStatus = 
+ variant {
+   Approved;
+   Draft;
+   Rejected;
+   UnderReview;
+ };
+type CauseCategory = 
+ variant {
+   Education;
+   Healthcare;
+   Other;
+   SMEFinancing;
+ };
+type CauseAllocation = 
+ record {
+   causeId: EntityId;
+   percentage: nat;
+ };
+type Cause = 
+ record {
+   category: CauseCategory;
+   createdAt: Timestamp;
+   createdBy: principal;
+   currency: Currency;
+   description: text;
+   fundingTarget: opt nat;
+   id: EntityId;
+   impactMetricsLabel: text;
+   name: text;
+   reviewNotes: text;
+   reviewedBy: opt principal;
+   riskProfile: RiskProfile;
+   status: CauseStatus;
+   updatedAt: Timestamp;
+ };
+type BreakevenResult = 
+ record {
+   annualBeneficiaryDist: float64;
+   annualOperationalCost: float64;
+   breakevenYieldPct: float64;
+   gapToAggressivePct: float64;
+   gapToConservativePct: float64;
+   gapToModeratePct: float64;
+   shortfallAmount: float64;
+ };
+type BeneficiaryEntry = 
+ variant {
+   Category: BeneficiaryCategory;
+   Named: NamedBeneficiary;
+ };
+type BeneficiaryCategory = 
+ record {
+   allocationPercent: nat;
+   categoryName: text;
+   description: opt text;
+ };
+type Beneficiary = 
+ record {
+   allocationPct: nat;
+   name: text;
+   relationship: text;
+ };
+type AuditEntry = 
+ record {
+   action: ActionType;
+   actorPrincipal: principal;
+   actorRole: Role;
+   entityId: EntityId;
+   entityName: text;
+   entityType: EntityType;
+   id: EntityId;
+   notes: text;
+   timestamp: Timestamp;
+ };
+type AppealStatus = 
+ variant {
+   AdminReview;
+   Resolved;
+   ShariahReview;
+   Submitted;
+ };
+type AppealGrounds = 
+ variant {
+   CalculationError;
+   DelayedPayment;
+   EligibilityDispute;
+   Other;
+ };
+type AppealDecisionRecord = 
+ record {
+   deciderPrincipal: principal;
+   deciderRole: Role;
+   decision: AppealDecision;
+   notes: text;
+   timestamp: Timestamp;
+ };
+type AppealDecision = 
+ variant {
+   Accept;
+   Escalate;
+   Reject;
+ };
+type Appeal = 
+ record {
+   adminDecision: opt AppealDecisionRecord;
+   beneficiaryId: principal;
+   caseDescription: text;
+   claimId: EntityId;
+   decisionDate: opt Timestamp;
+   decisionNotes: opt text;
+   grounds: AppealGrounds;
+   id: EntityId;
+   shariahDecision: opt AppealDecisionRecord;
+   status: AppealStatus;
+   submissionDate: Timestamp;
+   supportingNotes: opt text;
+ };
+type AggregateForecast = 
+ record {
+   aggressiveAnnualPct: float64;
+   conservativeAnnualPct: float64;
+   dataPoints: vec ForecastDataPoint;
+   generatedAt: Timestamp;
+   horizonYears: nat;
+   moderateAnnualPct: float64;
+   totalActiveWaqfs: nat;
+ };
+type AddContributionRequest = 
+ record {
+   amount: nat;
+   currency: Currency;
+   instrumentType: InstrumentType;
+   notes: text;
+   paymentMethod: PaymentMethod;
+   paymentStatus: opt PaymentStatus;
+   proofOfPaymentUrl: opt text;
+   transactionId: text;
+   waqfId: EntityId;
+ };
+type ActionType = 
+ variant {
+   AdminApproved;
+   Appealed;
+   Approved;
+   Created;
+   DisputeEscalated;
+   DisputeRaised;
+   DisputeResolved;
+   Escalated;
+   MediationAttempted;
+   PaymentApproved;
+   PaymentRejected;
+   Rejected;
+   ReopenedForReview;
+   ShariahApproved;
+   Submitted;
+   Updated;
+ };
+service : {
+  addContribution: (req: AddContributionRequest) -> (Contribution);
+  approveCause: (id: EntityId, notes: text) -> (Cause);
+  approveContributionPayment: (contributionId: EntityId) -> (Contribution);
+  approveRebalance: (id: EntityId, notes: opt text) -> (RebalanceRecord);
+  approveWaqf: (id: EntityId, notes: text) -> (Waqf);
+  calculateBreakevenYield: (waqfId: EntityId, operationalCost: float64,
+   beneficiaryDist: float64) -> (BreakevenResult) query;
+  completeDisbursement: (id: EntityId) -> (Disbursement);
+  confirmHeirDeceased: (waqfId: EntityId, heirRole: HeirRole, notes:
+   opt text) -> (variant {
+                   err: text;
+                   ok: SuccessionRules;
+                 });
+  createAppeal: (req: CreateAppealRequest) -> (Appeal);
+  createCause: (req: CreateCauseRequest) -> (Cause);
+  createClaim: (waqfId: EntityId, amount: nat, currency: Currency) -> (Claim);
+  createDisbursement: (req: CreateDisbursementRequest) -> (Disbursement);
+  createDispute: (req: CreateDisputeRequest) -> (Dispute);
+  createWaqf: (req: CreateWaqfRequest) -> (Waqf);
+  createWhatIfScenario: (waqfId: text, name: text, customAssumptions:
+   vec InstrumentYieldAssumption) -> (WhatIfScenario);
+  deleteWhatIfScenario: (scenarioId: text) -> ();
+  executeRebalance: (id: EntityId) -> (RebalanceRecord);
+  getAggregateForecast: () -> (opt AggregateForecast) query;
+  getAppeal: (appealId: EntityId) -> (opt Appeal) query;
+  getAuditLog: () -> (vec AuditEntry) query;
+  getCause: (id: EntityId) -> (opt Cause) query;
+  getClaim: (claimId: EntityId) -> (opt Claim) query;
+  getCorpusPreservationMetrics: (waqfId: EntityId) ->
+   (vec CorpusPreservationMetric) query;
+  getDisbursement: (id: EntityId) -> (opt Disbursement) query;
+  getDispute: (disputeId: EntityId) -> (opt Dispute) query;
+  getGlobalRebalanceConfig: () -> (opt GlobalRebalanceConfig) query;
+  getHistoricalForecastComparison: (waqfId: EntityId) ->
+   (vec HistoricalDataPoint) query;
+  getInstrumentBreakdown: (waqfId: EntityId) ->
+   (vec InstrumentBreakdown) query;
+  getMyProfile: () -> (opt UserProfile) query;
+  getRebalance: (id: EntityId) -> (opt RebalanceRecord) query;
+  getSensitivityAnalysis: (waqfId: EntityId, instrument: InstrumentType) ->
+   (vec SensitivityResult) query;
+  getSuccessionRules: (waqfId: EntityId) -> (opt SuccessionRules) query;
+  getWaqf: (id: EntityId) -> (opt Waqf) query;
+  getWaqfForecast: (waqfId: EntityId) -> (opt WaqfYieldForecast) query;
+  getYieldAssumptions: () -> (opt YieldAssumptionConfig) query;
+  listAllCauses: () -> (vec Cause) query;
+  listAllWaqfs: () -> (vec Waqf) query;
+  listAppeals: (filterBene: opt principal, filterClaim: opt EntityId,
+   filterStatus: opt AppealStatus) -> (vec Appeal) query;
+  listAuditEntries: (limit: nat) -> (vec AuditEntry) query;
+  listClaims: (filterBene: opt principal, filterWaqf: opt EntityId,
+   filterStatus: opt ClaimStatus) -> (vec Claim) query;
+  listContributions: (waqfId: EntityId) -> (vec Contribution) query;
+  listDisbursementsByWaqf: (waqfId: EntityId) -> (vec Disbursement) query;
+  listDisputes: (filterWaqf: opt EntityId, filterRaisedBy: opt principal,
+   filterStatus: opt DisputeStatus) -> (vec Dispute) query;
+  listMyContributions: () -> (vec Contribution) query;
+  listMyDisbursements: () -> (vec Disbursement) query;
+  listMyWaqfs: () -> (vec Waqf) query;
+  listPendingApprovals: () ->
+   (record {
+      causes: vec Cause;
+      waqfs: vec Waqf;
+    }) query;
+  listPendingBankTransfers: () -> (vec ContributionWithDonor) query;
+  listPendingCauses: () -> (vec Cause) query;
+  listPendingWaqfs: () -> (vec Waqf) query;
+  listRebalancesByWaqf: (waqfId: EntityId) -> (vec RebalanceRecord) query;
+  listSuccessionEvents: (waqfId: EntityId) -> (vec SuccessionEvent) query;
+  listTriggerHistory: (waqfId: opt EntityId) ->
+   (vec RebalanceTriggerRecord) query;
+  listUsers: () -> (vec UserProfile) query;
+  listWhatIfScenarios: (waqfId: text) -> (vec WhatIfScenario) query;
+  proposeRebalance: (req: CreateRebalanceRequest) -> (RebalanceRecord);
+  recalculateForecasts: () -> (variant {
+                                 err: text;
+                                 ok: nat;
+                               });
+  registerUser: (req: RegisterRequest) -> (UserProfile);
+  rejectCause: (id: EntityId, notes: text) -> (Cause);
+  rejectContributionPayment: (contributionId: EntityId, reason: text) ->
+   (Contribution);
+  rejectWaqf: (id: EntityId, notes: text) -> (Waqf);
+  reviewAppeal: (req: ReviewAppealRequest) -> (Appeal);
+  reviewClaim: (req: ReviewClaimRequest) -> (Claim);
+  reviewDisputeAdmin: (req: ReviewDisputeRequest) -> (Dispute);
+  reviewDisputeShariah: (req: ReviewDisputeRequest) -> (Dispute);
+  runDriftCheck: () -> (vec DriftCheckResult);
+  setGlobalRebalanceConfig: (thresholds: vec InstrumentThreshold) ->
+   (GlobalRebalanceConfig);
+  setSuccessionRules: (waqfId: EntityId, primaryHeir: opt HeirSlot,
+   backupHeir: opt HeirSlot) -> (variant {
+                                   err: text;
+                                   ok: SuccessionRules;
+                                 });
+  setYieldAssumptions: (assumptions: vec InstrumentYieldAssumption) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  submitCauseForReview: (id: EntityId) -> (Cause);
+  submitWaqfForApproval: (id: EntityId) -> (Waqf);
+  updateContributionPaymentStatus: (contributionId: EntityId, status:
+   PaymentStatus, proofUrl: opt text) -> (Contribution);
+}

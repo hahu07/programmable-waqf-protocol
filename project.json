@@ -1,0 +1,29 @@
+{
+  "overview": "A Shariah-compliant digital waqf management platform on the Internet Computer. Supports multiple waqf types, investment tracking, advanced yield forecasting with export capabilities, and role-based dashboards for donors, admins, Shariah Board, and beneficiaries.",
+  "features": [
+    "Advanced yield forecasting with 3 scenario projections (Conservative, Moderate, Aggressive)",
+    "Forecast export to styled PDF with Islamic branding and CSV data files",
+    "Aggregate forecast view across all waqfs plus individual waqf exports",
+    "All 7 forecast tabs: Overview, Sensitivity Analysis, What-If Scenarios, Corpus Preservation, Instrument Breakdown, Historical Comparison, Breakeven",
+    "Role-based dashboards for Donors, Admins, Shariah Board, and Beneficiaries",
+    "Multi-signature beneficiary claims with sequential Admin + Shariah Board approval",
+    "Dispute resolution tools for beneficiary appeals",
+    "Automated rebalancing triggers with global thresholds and monthly checks",
+    "Family succession rules with primary heir chain",
+    "Joint Waqf co-donor dispute resolution"
+  ],
+  "category": "finance",
+  "tags": [
+    "waqf",
+    "islamic-finance",
+    "shariah",
+    "forecasting",
+    "export",
+    "pdf",
+    "csv",
+    "investment",
+    "endowment",
+    "internet-computer"
+  ],
+  "last_updated": "2026-04-12T07:30:57.747Z"
+}
